@@ -4,4 +4,4 @@ An interactive New Year's greeting from Pastor Moses Ntam. A floating crystal ba
 
 Live page: https://drntamm.github.io/happy-new-year-2027FB/
 
-Names appear as first name and last initial.
+Names appear in full.
