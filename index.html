@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 2027, Friends!</title>
+<meta name="claude:search" content="A New Year's 2027 greeting page for a circle of friends. It opens on a glowing crystal ball filled with hundreds of swirling names while large fireworks burst across a starry night sky. A ten second countdown shatters the ball into a fireworks finale, the names settle into a giant 2027, and a Happy New Year message with Isaiah 43:19 appears. Visitors can search for their own name to zoom in on it, like a Times Square ball drop card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fredoka:wght@400;500;700&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a24;--ink:#f5f3ff;--gold:#ffd23f;--teal:#2ee6d6;--soft:#b9b6e8;--line:#2c3274}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#141a52 0%,#0a0d30 45%,#05071a 100%) fixed var(--bg);color:var(--ink);font:16px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Happy New Year 2027</h1>
+
+<style>
+#stage{position:relative;width:100%;height:clamp(580px,88vh,940px);touch-action:manipulation;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:400 clamp(120px,26vw,260px)/1 "Titan One",sans-serif;color:#fff;opacity:0;text-shadow:0 0 40px var(--gold),0 0 100px rgba(90,176,255,.6)}
+#count.pop{animation:pop 1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pop{0%{opacity:0;transform:scale(1.6)}18%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 47%,#fff 0,rgba(255,240,200,.85) 18%,rgba(255,210,63,.25) 45%,transparent 70%)}
+#flash.go{animation:flash 1.4s ease-out both}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+.ov{position:absolute;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;opacity:0;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#hny{top:10px;transform:translateY(-14px) scale(.96);font:700 64px/1.08 Cinzel,"Trajan Pro",Garamond,serif;white-space:nowrap;padding:0;background:linear-gradient(180deg,#fff6cf 0%,#ffd23f 55%,#f0a91a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,210,63,.55))}
+#verse{bottom:12px;transform:translateY(14px);transition-delay:.9s}
+#verse .from{font:700 clamp(19px,2.6vw,26px)/1.2 Fredoka,sans-serif;color:var(--gold);margin:0 0 6px}
+#verse blockquote{margin:0 auto;max-width:720px;font:400 clamp(15px,1.9vw,19px)/1.45 Fredoka,sans-serif;color:#f5f3ff}
+#verse cite{display:block;margin-top:4px;font:500 15px Fredoka,sans-serif;font-style:normal;color:var(--soft)}
+#stage.won .ov{opacity:1;transform:none}
+#stage.won.zoomed .ov{opacity:.1}
+#zoomout{position:absolute;right:14px;top:12px;display:none;z-index:2}
+</style>
+<div id="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="fg" aria-label="A crystal ball of friends' names that becomes the numbers 2027"></canvas>
+  <div id="hny" class="ov"><span id="hnyText">HAPPY NEW YEAR</span></div>
+  <div id="verse" class="ov">
+    <p class="from">From Pastor Moses</p>
+    <blockquote>“Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.”<cite>Isaiah 43:19 (KJV)</cite></blockquote>
+  </div>
+  <div id="flash"></div>
+  <div id="count" aria-live="polite"></div>
+  <button id="zoomout" class="chip" type="button">Show everyone</button>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:18px 16px 6px;max-width:860px;margin:0 auto}
+button{font:700 18px Fredoka,sans-serif;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe07a,#f2b91c);color:#1a1440;cursor:pointer;box-shadow:0 0 24px rgba(255,210,63,.35)}
+button:disabled{opacity:.7;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+input{font:16px Fredoka,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#11164a;color:var(--ink);width:min(400px,100%)}
+input::placeholder{color:#9a97cf}
+#found{text-align:center;min-height:30px;color:var(--teal);font-weight:500;padding:4px 16px 0;max-width:860px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 16px 28px;max-width:860px;margin:0 auto}
+.chip{font:500 15px Fredoka,sans-serif;min-height:40px;padding:0 16px;background:#161c5c;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a1440;border-color:var(--gold)}
+footer{text-align:center;color:#8d8ac4;font-size:14px;padding:0 16px 28px}
+</style>
+<div class="bar">
+  <input id="q" type="search" placeholder="Type your first name to locate yourself" autocomplete="off" aria-label="Type your first name to locate yourself">
+  <button id="go" type="button">Start the countdown</button>
+</div>
+<div id="found" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<footer><span id="total"></span> friends, one new year. Grace and peace for 2027.</footer>
+
+<script>
+{
+const names = ["Diana C.", "Ayodele A.", "Fuh S.", "Ayodele A.", "Olugbenga B.", "Nataline A.", "Isabella I.", "Akwo E.", "A.L. F.", "Mei C.", "Wung V.", "Richard G.", "Cynthia A.", "Yogesh S.", "Sandro S.", "Katemari R.", "Hep D.", "Kpwe R.", "Maurice A.", "Nji R.", "Gideon T.", "Soli B.", "Naphtaline B.", "Chrysantus M.", "Mua P.", "Acheng T.", "Achilles B.", "Ataindum E.", "Idirisu A.", "Naphtali A.", "Nformi N.", "Meh A.", "Martha A.", "Mua K.", "Aji B.", "Eppie E.", "Temngisco N.", "Shansel C.", "Ewo E.", "Itayi N.", "John M.", "Trint C.", "Loveline C.", "Ning P.", "Phil N.", "Kaah N.", "Atumkezi N.", "Connor H.", "Ezekiel C.", "Elizo C.", "Mue E.", "Ngha J.", "El N.", "Kum L.", "Tem P.", "Nteta P.", "Sylva K.", "Senseman N.", "Geh N.", "Gideon T.", "Kum E.", "A L.", "Nelson B.", "Gideon K.", "Brown K.", "Mathias B.", "Djuh K.", "Thepoint H.", "Nixon B.", "Ikeghe B.", "Tem F.", "John N.", "Eugene N.", "Valentine M.", "Kum M.", "Linda Y.", "Rhoda B.", "Abang A.", "Courage C.", "Mbong B.", "Francis B.", "Raymond A.", "Godwill C.", "Linda M.", "Tambong O.", "Kum F.", "Kum P.", "Augustine A.", "Godlove M.", "Wilfred C.", "Asakizi A.", "Kah K.", "Nji N.", "Chrysantus K.", "Christian T.", "Elvis C.", "Damian T.", "Oscar T.", "Raymond M.", "Richard B.", "Claude M.", "Kum B.", "Tim T.", "Geh W.", "Kum D.", "Kum N.", "Hermann N.", "Wesa C.", "Buh M.", "Lama S.", "TheVoice V.", "Kah C.", "Dykstar C.", "Judy B.", "Ning A.", "Aanuoluwa A.", "Ralph E.", "Najiba S.", "Jenise B.", "Romen N.", "Jam C.", "Akih K.", "Pradeep D.", "Pamela H.", "Allison A.", "Teigha B.", "Rong Z.", "Nene N.", "Ritty R.", "James S.", "Venu V.", "Quinta W.", "GraceAnn C.", "Jordan G.", "Divine K.", "Nkai K.", "Clay M.", "Hilary S.", "Erik L.", "Musa S.", "Chris C.", "Vaishali S.", "Kelsey M.", "Francis B.", "Sekedity K.", "Melody D.", "Mag A.", "Buyung H.", "Brenda L.", "Muh S.", "Achang M.", "Mangie N.", "Patience B.", "Albert C.", "Ngwa P.", "Emmanuel M.", "Evelyn A.", "Emile M.", "Elvis B.", "Myles G.", "Assah P.", "Emmanuel N.", "JJ A.", "Epie N.", "King C.", "Favored E.", "Jay K.", "Vita A.", "Susan T.", "Thomas M.", "Edinam A.", "Emmanuel N.", "Neeraja T.", "Brandon M.", "Nfor V.", "Gerald J.", "Brice N.", "Mowunmi A.", "Carlos L.", "Sarika G.", "Guy D.", "Onkar P.", "Jennifer M.", "Tomide A.", "Elizabeth M.", "Lianhua J.", "Bala S.", "Mihir P.", "Molly S.", "Jonathan W.", "Nita D.", "Rigved E.", "Yaqi W.", "Brandon O.", "Dilbur A.", "Sumit S.", "Will A.", "Michael W.", "Katharine B.", "Ngha M.", "Kieng N.", "Jevis M.", "Laure F.", "Tom A.", "James C.", "Bill N.", "Tumbas G.", "Leonel C.", "Relindis M.", "Matthew N.", "Wyatt F.", "Ntam B.", "Elizabeth N.", "Leela S.", "Sally G.", "Millie H.", "Julia S.", "Elliott C.", "Whitaker K.", "Selam M.", "Lala Z.", "Jola M.", "Sarah V.", "Guang Y.", "Allan N.", "Sree M.", "Ben C.", "Traf I.", "Olabiyi D.", "B V.", "Joe B.", "Haley J.", "Karen B.", "Jason S.", "Andy P.", "Sylvie L.", "Ignatius N.", "Roland B.", "Ngu B.", "Phils J.", "Dze K.", "Orbit I.", "Kum P.", "Kum C.", "Ishall L.", "Broda C.", "Adolf K.", "Ivo C.", "Dickson F.", "Bin X.", "Matthew J.", "Raysum T.", "Franklin Q.", "Daniel A.", "Elkanah K.", "Matthew O.", "Eric T.", "Anubhutti P.", "Pathum M.", "Jay S.", "Candi H.", "Kevin P.", "Adam S.", "Cierra B.", "Jared D.", "Lesley R.", "Nikita U.", "Amida N.", "Bonnie E.", "Sylvia S.", "Michael M.", "Ryno J.", "Jill A.", "James D.", "Yve A.", "Dean T.", "Betsy C.", "Julie B.", "Julius E.", "Amin T.", "Mbutabs M.", "Cameroon W.", "Sylvia A.", "Juvet F.", "Nfor O.", "Muh Y.", "Samuel M.", "Clotaire D.", "Caleche B.", "Akwa S.", "Frunwi N.", "Tem M.", "Gideon M.", "Gilbert E.", "De A.", "Chy P.", "Wilfred M.", "Fofang A.", "Victorine S.", "Arnold A.", "LaBelle N.", "Gcool J.", "Venasius M.", "Julius K.", "Quinta S.", "Nico K.", "Cintia M.", "James M.", "Linda B.", "Tem H.", "Agathe K.", "Elvis F.", "Tambong M.", "Manage N.", "Tatih C.", "Janet A.", "Takwi C.", "Ngha C.", "Joe A.", "Axline S.", "Eunice M.", "Diane-Wilma T.", "Paul D.", "Grady S.", "Freda B.", "Caroline N.", "Emmanuela B.", "Eliza B.", "Sandra T.", "Dilys E.", "JC O.", "Prunelle C.", "Etchi O.", "Linda E.", "Ntam F.", "Leonard G.", "Dolapo A.", "Franca Q.", "DrawnOut F.", "Tchefor N.", "Immaculate N.", "Luwani N."];
+const N = names.length;
+document.getElementById('total').textContent = N;
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), sky = $('sky'), sx = sky.getContext('2d'), fx = $('fx'), fxc = fx.getContext('2d'), fg = $('fg'), ctx = fg.getContext('2d');
+const countEl = $('count'), flashEl = $('flash'), hnyEl = $('hny'), verseEl = $('verse');
+const go = $('go'), q = $('q'), found = $('found'), chips = $('chips'), zoomout = $('zoomout');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const nameCols = ['#ffe9a3', '#ffffff', '#9ff5ec', '#b9d8ff', '#c9ffb8', '#ffd0a3', '#d9d2ff'];
+const fwCols = ['#ffd23f', '#ffe9a3', '#2ee6d6', '#5ab0ff', '#8f7bff', '#7cff6b', '#ff9a3d', '#ffffff', '#ff5a4f', '#4fd1ff'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+
+let seed = 2027;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const order = names.map((_, i) => i);
+for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+
+const sph = names.map((_, i) => {
+  const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
+  return { x: Math.cos(a) * r, y, z: Math.sin(a) * r };
+});
+const stars = Array.from({ length: 180 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.7 + .3, p: Math.random() * 6 }));
+
+let W = 0, H = 0, dpr = 1, R = 100, CX = 0, CY = 0, CY0 = 0, targets = null, tfs = 10, numSize = 100, numLines = ['2027'], numYs = [], glow = null;
+let state = 'idle', t0 = 0, rotY = 0, fromDone = false, lastSec = 0;
+const pos = names.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0, d: 0 }));
+let shards = [], hits = [], focus = -1, layoutTimer = 0;
+const cam = { s: 1, x: 0, y: 0 }, goal = { s: 1, x: 0, y: 0 };
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = stage.clientWidth; H = stage.clientHeight;
+  for (const [c, g, r] of [[sky, sx, 1], [fx, fxc, 1], [fg, ctx, dpr]]) { c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+  CX = W / 2; CY = CY0 = H * .46;
+  R = Math.min(W * .32, H * .31);
+  cam.x = goal.x = W / 2; cam.y = goal.y = H / 2; cam.s = goal.s = 1;
+  clearTimeout(layoutTimer);
+  layoutTimer = setTimeout(relayout, targets ? 140 : 0);
+}
+function relayout() {
+  targets = layout();
+  if (state === 'done') targets.forEach((t, i) => { pos[i].x = t.x; pos[i].y = t.y; pos[i].rot = 0; });
+  if (state === 'form') targets.forEach((t, i) => { pos[i].tx = t.x; pos[i].ty = t.y; });
+  if (focus >= 0) zoomTo(focus);
+}
+
+function layout() {
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const g = o.getContext('2d');
+  // size the digits, then make HAPPY NEW YEAR exactly as wide as them; two passes settle the heights
+  const span = document.getElementById('hnyText');
+  hnyEl.style.fontSize = '100px'; const hw100 = span.offsetWidth || 1;
+  g.font = '100px "Titan One", sans-serif';
+  let rt = 0, rb = 0, sz = 0, nl = 1, wr = 1, hr = 1;
+  for (let pass = 0; pass < 3; pass++) {
+    rt = hnyEl.offsetTop + hnyEl.offsetHeight + 4; rb = verseEl.offsetTop - 6;
+    numLines = W / (rb - rt) < 1.05 ? ['20', '27'] : ['2027'];
+    nl = numLines.length; const m0 = g.measureText(numLines[0]);
+    wr = m0.width / 100; hr = ((m0.actualBoundingBoxAscent || 70) + (m0.actualBoundingBoxDescent || 0)) / 100;
+    sz = Math.min(W * .95 / wr, (rb - rt) / (hr * nl + .08 * (nl - 1)));
+    hnyEl.style.fontSize = Math.min(sz * wr / hw100 * 100, H * .14) + 'px';
+  }
+  numSize = sz;
+  g.font = `${sz}px "Titan One", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const m = g.measureText(numLines[0]), asc = m.actualBoundingBoxAscent || sz * .7, desc = m.actualBoundingBoxDescent || 0;
+  const step = asc + desc + sz * .08, blockH = step * nl - sz * .08;
+  const numTop = (rt + rb) / 2 - blockH / 2, numBot = numTop + blockH;
+  numYs = numLines.map((_, j) => numTop + j * step + asc);
+  numLines.forEach((t, j) => g.fillText(t, W / 2, numYs[j]));
+  const d = g.getImageData(0, 0, W, H).data, W1 = W + 1, sat = new Int32Array(W1 * (H + 1));
+  for (let y = 0; y < H; y++) { let row = 0; for (let x = 0; x < W; x++) { row += d[(y * W + x) * 4 + 3] > 140 ? 1 : 0; sat[(y + 1) * W1 + x + 1] = sat[y * W1 + x + 1] + row; } }
+  const full = (x0, y0, x1, y1) => {
+    x0 = Math.floor(x0); y0 = Math.floor(y0); x1 = Math.ceil(x1); y1 = Math.ceil(y1);
+    if (x0 < 0 || y0 < 0 || x1 > W || y1 > H) return false;
+    return sat[y1 * W1 + x1] - sat[y0 * W1 + x1] - sat[y1 * W1 + x0] + sat[y0 * W1 + x0] === (x1 - x0) * (y1 - y0);
+  };
+  g.font = '500 100px Fredoka, sans-serif';
+  const w100 = names.map(n => g.measureText(n).width);
+  const flow = (f, lhm) => {
+    const lh = f * lhm, gap = f * .45, pad = f * .08, out = new Array(N), left = order.slice(), wd = i => w100[i] * f / 100;
+    for (let y = numTop; y + lh <= numBot + 1 && left.length; y += lh) {
+      const y1 = y + lh * .8;
+      for (let x = 0; x < W && left.length;) {
+        if (!full(x - pad, y, x + pad + 1, y1)) { x += 2; continue; }
+        let run = 1; while (x + run + 2 <= W && full(x - pad, y, x + run + 2 + pad, y1)) run += 2;
+        let bi = -1, bw = 0;
+        for (let j = 0; j < left.length; j++) { const w = wd(left[j]); if (w <= run && w > bw) { bw = w; bi = j; if (run - w < f) break; } }
+        if (bi < 0) { x += run + 2; continue; }
+        const i = left.splice(bi, 1)[0];
+        out[i] = { x: x + bw / 2, y: y + lh * .4 }; x += bw + gap;
+      }
+    }
+    return left.length ? null : out;
+  };
+  let best = null, f = 2.5, lo = 2.5, hi = 30;
+  while (hi - lo > .2) { const mid = (lo + hi) / 2, r = flow(mid, 1.16); if (r) { best = r; f = lo = mid; } else hi = mid; }
+  if (!best) {
+    const pts = [];
+    for (let y = numTop; y < numBot; y += 3) for (let x = 0; x < W; x += 3) if (full(x - 1, y - 1, x + 1, y + 1)) pts.push({ x, y });
+    best = names.map((_, i) => pts[Math.floor((i + .5) / N * pts.length)] || { x: W / 2, y: H / 2 });
+  } else for (let lhm = 2.4; lhm > 1.16; lhm -= .04) { const r = flow(f, lhm); if (r) { best = r; break; } }
+  tfs = f;
+  glow = document.createElement('canvas'); glow.width = W * dpr; glow.height = H * dpr;
+  const gg = glow.getContext('2d'); gg.scale(dpr, dpr);
+  gg.font = `${sz}px "Titan One", sans-serif`; gg.textAlign = 'center'; gg.textBaseline = 'alphabetic';
+  gg.shadowColor = 'rgba(255,200,60,.9)'; gg.shadowBlur = Math.max(20, sz * .12); gg.fillStyle = 'rgba(255,210,63,.16)';
+  numLines.forEach((t, j) => { gg.fillText(t, W / 2, numYs[j]); gg.fillText(t, W / 2, numYs[j]); });
+  return best;
+}
+
+/* ---------- fireworks (drawn as continuous trails) ---------- */
+let rockets = [], sparks = [], nextLaunch = 0, finaleUntil = 0;
+function launch(big) {
+  const x = W * (.08 + Math.random() * .84);
+  rockets.push({ x, y: H + 10, px: x, py: H + 10, vx: (Math.random() - .5) * 1.4, vy: -(H * .012 + Math.random() * H * .006), ty: H * (.08 + Math.random() * .4), col: pick(fwCols), big });
+}
+function explode(x, y, col, big) {
+  const n = big ? 150 + Math.floor(Math.random() * 70) : 90 + Math.floor(Math.random() * 40), c2 = Math.random() < .45 ? pick(fwCols) : col;
+  const sp = (big ? 6.2 : 4.4) * (.8 + Math.random() * .45) * Math.min(1.4, H / 700), ring = Math.random() < .22, glit = Math.random() < .35, willow = Math.random() < .2;
+  for (let k = 0; k < n; k++) {
+    const a = Math.random() * Math.PI * 2, v = ring ? sp : sp * Math.sqrt(Math.random());
+    sparks.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, dec: willow ? .006 : .008 + Math.random() * .01, col: k % 2 ? col : c2, s: big ? 2.4 : 1.9, glit, drag: willow ? .975 : .984 });
+  }
+}
+function drawFx(now, dt) {
+  fxc.globalCompositeOperation = 'destination-out';
+  fxc.fillStyle = `rgba(0,0,0,${Math.min(.45, .14 * dt)})`; fxc.fillRect(0, 0, W, H);
+  fxc.globalCompositeOperation = 'lighter'; fxc.lineCap = 'round';
+  const fin = now < finaleUntil;
+  if (now > nextLaunch && (!reduce || fin)) {
+    launch(fin ? Math.random() < .6 : Math.random() < .7);
+    if (fin) launch(Math.random() < .5);
+    nextLaunch = now + (fin ? 110 + Math.random() * 150 : 700 + Math.random() * 900);
+  }
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i]; r.px = r.x; r.py = r.y; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += .05 * dt;
+    fxc.globalAlpha = .9; fxc.strokeStyle = r.col; fxc.lineWidth = 2.2;
+    fxc.beginPath(); fxc.moveTo(r.px, r.py); fxc.lineTo(r.x, r.y); fxc.stroke();
+    if (r.y <= r.ty || r.vy >= -.6) { explode(r.x, r.y, r.col, r.big); rockets.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i], dr = p.drag ** dt;
+    p.px = p.x; p.py = p.y; p.vx *= dr; p.vy = p.vy * dr + .04 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.dec * dt;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    fxc.globalAlpha = p.glit ? p.life * (.35 + .65 * Math.abs(Math.sin(now / 40 + i))) : p.life;
+    fxc.strokeStyle = p.col; fxc.lineWidth = p.s * (.5 + .5 * p.life);
+    fxc.beginPath(); fxc.moveTo(p.px, p.py); fxc.lineTo(p.x + .01, p.y); fxc.stroke();
+  }
+  fxc.globalAlpha = 1;
+}
+
+function drawSky(now) {
+  sx.clearRect(0, 0, W, H); sx.fillStyle = '#fff';
+  for (const s of stars) { sx.globalAlpha = .35 + .45 * Math.sin(now / 900 + s.p); sx.fillRect(s.x * W, s.y * H, s.s, s.s); }
+  sx.globalAlpha = 1;
+}
+
+/* ---------- crystal ball ---------- */
+function ballPts() {
+  const tilt = .35, ct = Math.cos(tilt), st = Math.sin(tilt), c = Math.cos(rotY), s = Math.sin(rotY), r = R * .84;
+  return sph.map(p => {
+    const x1 = p.x * c - p.z * s, z1 = p.x * s + p.z * c;
+    return { x: CX + x1 * r, y: CY + (p.y * ct - z1 * st) * r, z: p.y * st + z1 * ct };
+  });
+}
+function glassBack(a, boost) {
+  ctx.globalAlpha = a;
+  const au = ctx.createRadialGradient(CX, CY, R * .85, CX, CY, R * 1.75);
+  au.addColorStop(0, `rgba(130,180,255,${Math.min(.7, .22 * boost)})`); au.addColorStop(1, 'rgba(130,180,255,0)');
+  ctx.fillStyle = au; ctx.beginPath(); ctx.arc(CX, CY, R * 1.75, 0, 7); ctx.fill();
+  const g = ctx.createRadialGradient(CX - R * .3, CY - R * .35, R * .05, CX, CY, R);
+  g.addColorStop(0, 'rgba(120,140,255,.38)'); g.addColorStop(.7, 'rgba(28,34,110,.5)'); g.addColorStop(1, 'rgba(160,200,255,.4)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+function glassFront(a) {
+  ctx.globalAlpha = a;
+  ctx.lineWidth = Math.max(1.5, R * .022); ctx.strokeStyle = 'rgba(210,230,255,.6)';
+  ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.stroke();
+  ctx.save(); ctx.translate(CX - R * .4, CY - R * .46); ctx.rotate(-.65);
+  const h = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .3);
+  h.addColorStop(0, 'rgba(255,255,255,.55)'); h.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = h; ctx.scale(1, .5); ctx.beginPath(); ctx.arc(0, 0, R * .3, 0, 7); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = R * .04;
+  ctx.beginPath(); ctx.arc(CX, CY, R * .88, .35, 1.25); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- names ---------- */
+let lastF = '';
+function setFont(f) { if (f !== lastF) { ctx.font = f; lastF = f; } }
+function text(i, x, y, f, a, rot) {
+  f = Math.round(f * 4) / 4;
+  setFont(`500 ${f}px Fredoka, sans-serif`);
+  ctx.globalAlpha = a; ctx.fillStyle = nameCols[i % nameCols.length];
+  if (rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillText(names[i], 0, 0); ctx.restore(); }
+  else ctx.fillText(names[i], x, y);
+}
+function hitText(i, x, y, f) {
+  f = Math.max(f, 9);
+  ctx.save(); ctx.globalAlpha = 1; ctx.font = `700 ${f}px Fredoka, sans-serif`;
+  const w = ctx.measureText(names[i]).width, h = f * 1.4, pulse = .5 + .5 * Math.sin(performance.now() / 260);
+  ctx.fillStyle = 'rgba(16,12,60,.9)'; ctx.strokeStyle = `rgba(255,210,63,${.6 + .4 * pulse})`; ctx.lineWidth = f * .12;
+  ctx.beginPath(); ctx.roundRect(x - w / 2 - f * .45, y - h / 2, w + f * .9, h, h / 2); ctx.fill(); ctx.stroke();
+  ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = f; ctx.fillStyle = '#ffd23f'; ctx.fillText(names[i], x, y);
+  ctx.restore();
+}
+function drawNumbers(a) {
+  if (a <= .01 || !glow) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(glow, 0, 0, W, H);
+  ctx.font = `${numSize}px "Titan One", sans-serif`; ctx.textBaseline = 'alphabetic';
+  ctx.strokeStyle = 'rgba(255,215,90,.55)'; ctx.lineWidth = Math.max(1.5, numSize * .008);
+  numLines.forEach((t, j) => ctx.strokeText(t, W / 2, numYs[j]));
+  ctx.restore();
+}
+
+function drawBallScene(now, dt) {
+  const el = now - t0, counting = state === 'count';
+  const tt = counting ? Math.min(1, el / 10000) : 0;
+  if (!reduce) rotY += (.0045 + .04 * tt * tt) * dt;
+  const bob = reduce ? 0 : Math.sin(now / 1300) * R * .06;
+  CY = CY0 + bob;
+  CX = W / 2 + (reduce ? 0 : Math.sin(now / 2100) * R * .025);
+  const mix = counting && fromDone ? ease(Math.min(1, el / 1600)) : 1;
+  const boost = 1 + 1.6 * tt + (counting ? .8 * (1 - (el % 1000) / 1000) * tt : .25 * Math.sin(now / 900));
+  if (counting && fromDone) drawNumbers(1 - mix);
+  // soft light pooled far below the floating ball
+  const gy = CY0 + R * 1.38, gr = R * (.75 - bob / R * .9);
+  ctx.save(); ctx.globalAlpha = mix * (.55 - bob / R * 1.5); ctx.translate(CX, gy); ctx.scale(1, .16);
+  const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
+  pool.addColorStop(0, 'rgba(140,185,255,.55)'); pool.addColorStop(1, 'rgba(140,185,255,0)');
+  ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 7); ctx.fill(); ctx.restore();
+  glassBack(mix, boost);
+  const bp = ballPts(), ids = bp.map((_, i) => i).sort((a, b) => bp[a].z - bp[b].z), bf = Math.max(7.5, Math.min(13, R / 11));
+  const clip = mix >= 1;
+  if (clip) { ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, R * .97, 0, 7); ctx.clip(); lastF = ''; }
+  for (const i of ids) {
+    const p = bp[i];
+    let x = p.x, y = p.y, a = .1 + .85 * ((p.z + 1) / 2) ** 1.6, f = p.z > 0 ? bf : bf * .78;
+    if (mix < 1 && targets) { const t = targets[i]; x = lerp(t.x, p.x, mix); y = lerp(t.y, p.y, mix); a = lerp(.9, a, mix); f = lerp(tfs, f, mix); }
+    pos[i].x = x; pos[i].y = y;
+    if (!hits.includes(i)) text(i, x, y, f, a);
+  }
+  if (clip) { ctx.restore(); lastF = ''; }
+  glassFront(mix);
+  for (const i of hits) hitText(i, pos[i].x, pos[i].y, bf * 1.15);
+  if (counting) {
+    const left = Math.ceil((10000 - el) / 1000);
+    if (left !== lastSec && left > 0) { lastSec = left; countEl.textContent = left; countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); }
+    if (el >= 10000) burst(now);
+  }
+}
+
+function burst(now) {
+  countEl.classList.remove('pop'); countEl.textContent = ''; lastSec = 0;
+  flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go');
+  pos.forEach(p => {
+    const dx = (p.x - CX) / R || (Math.random() - .5), dy = (p.y - CY) / R, v = 4 + Math.random() * 6;
+    p.vx = dx * v; p.vy = dy * v - (3 + Math.random() * 5); p.rot = 0; p.vr = (Math.random() - .5) * .2; p.d = Math.random() * 700;
+  });
+  shards = Array.from({ length: 54 }, () => {
+    const a = Math.random() * Math.PI * 2, r = R * Math.sqrt(Math.random()), v = 5 + Math.random() * 9;
+    return { x: CX + Math.cos(a) * r, y: CY + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: R * (.05 + Math.random() * .09), life: 1 };
+  });
+  finaleUntil = performance.now() + 6000;
+  for (let k = 0; k < 6; k++) explode(CX + (Math.random() - .5) * W * .5, CY + (Math.random() - .6) * H * .4, pick(fwCols), true);
+  state = 'burst'; t0 = now;
+}
+
+function drawShards(dt) {
+  for (const s of shards) {
+    s.vy += .25 * dt; s.vx *= .99; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; s.life -= .012 * dt;
+    if (s.life <= 0) continue;
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.r); ctx.globalAlpha = s.life;
+    ctx.fillStyle = 'rgba(190,215,255,.35)'; ctx.strokeStyle = 'rgba(230,240,255,.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, -s.s); ctx.lineTo(s.s * .7, s.s * .6); ctx.lineTo(-s.s * .6, s.s * .4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawFg(now, dt) {
+  const k = 1 - Math.exp(-.08 * dt);
+  cam.s += (goal.s - cam.s) * k; cam.x += (goal.x - cam.x) * k; cam.y += (goal.y - cam.y) * k;
+  stage.classList.toggle('zoomed', cam.s > 1.15);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(dpr * cam.s, 0, 0, dpr * cam.s, dpr * (W / 2 - cam.s * cam.x), dpr * (H / 2 - cam.s * cam.y));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const el = now - t0;
+
+  if (state === 'idle' || state === 'count') return drawBallScene(now, dt);
+  if (!targets) return;
+
+  if (state === 'burst') {
+    drawNumbers(Math.min(1, el / 1500) * .5);
+    for (const p of pos) { p.vy += .22 * dt; const dr = .985 ** dt; p.vx *= dr; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; }
+    pos.forEach((p, i) => hits.includes(i) || text(i, p.x, p.y, tfs * 1.15, .95, p.rot));
+    drawShards(dt);
+    if (el > 1000) {
+      state = 'form'; t0 = now; stage.classList.add('won');
+      pos.forEach((p, i) => { p.sx = p.x; p.sy = p.y; p.sr = p.rot; p.tx = targets[i].x; p.ty = targets[i].y; });
+    }
+    return;
+  }
+
+  if (state === 'form') {
+    drawNumbers(.5 + .5 * ease(Math.min(1, el / 2600)));
+    drawShards(dt);
+    let all = true;
+    pos.forEach((p, i) => {
+      const kk = Math.min(1, Math.max(0, (el - p.d) / 2400)); if (kk < 1) all = false;
+      const e = ease(kk);
+      p.x = lerp(p.sx, p.tx, e); p.y = lerp(p.sy, p.ty, e); p.rot = p.sr * (1 - e);
+      if (!hits.includes(i)) text(i, p.x, p.y, tfs * (1.15 - .15 * e), .95, p.rot);
+    });
+    for (const i of hits) hitText(i, pos[i].x, pos[i].y, tfs);
+    if (all) { state = 'done'; go.textContent = 'Drop it again'; go.disabled = false; if (hits.length) zoomTo(focus >= 0 ? focus : hits[0]); }
+    return;
+  }
+
+  drawNumbers(1);
+  const dim = hits.length ? .4 : 1;
+  for (let i = 0; i < N; i++) if (!hits.includes(i)) text(i, targets[i].x, targets[i].y, tfs, (.88 + (reduce ? 0 : Math.sin(now / 900 + i * 1.7) * .1)) * dim);
+  for (const i of hits) hitText(i, targets[i].x, targets[i].y, tfs);
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(2.5, (now - last) / 16.67); last = now;
+  drawSky(now); drawFx(now, dt); drawFg(now, dt);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- controls ---------- */
+go.addEventListener('click', () => {
+  if (state === 'count' || state === 'burst' || state === 'form') return;
+  fromDone = state === 'done';
+  zoomReset(false); stage.classList.remove('won');
+  state = 'count'; t0 = performance.now(); lastSec = 0; go.disabled = true; go.textContent = 'Here it comes…';
+  stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+});
+
+function zoomTo(i) {
+  focus = i;
+  [...chips.children].forEach(c => c.setAttribute('aria-pressed', +c.dataset.i === i));
+  if (state !== 'done' || !targets) return;
+  const s = Math.max(2, Math.min(7, 30 / tfs)), hw = W / (2 * s), hh = H / (2 * s);
+  goal.s = s;
+  goal.x = Math.min(W - hw, Math.max(hw, targets[i].x));
+  goal.y = Math.min(H - hh, Math.max(hh, targets[i].y));
+  zoomout.style.display = 'inline-block';
+}
+function zoomReset(clearFocus = true) {
+  goal.s = 1; goal.x = W / 2; goal.y = H / 2; zoomout.style.display = 'none';
+  if (clearFocus) focus = -1;
+}
+zoomout.addEventListener('click', () => { zoomReset(); [...chips.children].forEach(c => c.setAttribute('aria-pressed', false)); });
+
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const keys = names.map(norm);
+q.addEventListener('input', () => {
+  const v = norm(q.value.trim()), parts = v.split(/\s+/).filter(Boolean);
+  hits = v.length < 2 ? [] : keys.map((n, i) => parts.every(p => n.includes(p)) ? i : -1).filter(i => i >= 0);
+  chips.textContent = '';
+  if (v.length < 2) { found.textContent = ''; zoomReset(); return; }
+  if (!hits.length) { found.textContent = 'No match yet. Check the spelling of your first name.'; zoomReset(); return; }
+  const hint = state === 'done' ? '' : ' Start the countdown to see your place in 2027.';
+  found.textContent = (hits.length === 1 ? `There you are, ${names[hits[0]]}! Happy 2027!` : `${hits.length} names lit up. Tap one to zoom in.`) + hint;
+  if (hits.length > 1) hits.slice(0, 12).forEach(i => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.i = i;
+    b.textContent = names[i]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => zoomTo(i));
+    chips.append(b);
+  });
+  zoomTo(hits[0]);
+});
+q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); } });
+
+new ResizeObserver(resize).observe(stage);
+document.fonts?.ready.then(() => { clearTimeout(layoutTimer); relayout(); });
+resize();
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
